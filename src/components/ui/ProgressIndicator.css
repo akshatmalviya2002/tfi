@@ -1,0 +1,135 @@
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-sticky);
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-gray-100);
+  padding: var(--space-4) var(--container-padding);
+}
+
+.progress__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.progress__steps {
+  display: flex;
+  gap: var(--space-8);
+  flex: 1;
+  overflow-x: auto;
+  padding-bottom: var(--space-3);
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.progress__steps::-webkit-scrollbar {
+  display: none;
+}
+
+.progress__step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  transition: all var(--transition-base);
+}
+
+.progress__number {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wider);
+  transition: all var(--transition-base);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress__step--completed .progress__number {
+  color: var(--color-black);
+}
+
+.progress__step--current .progress__number {
+  color: var(--color-blue);
+  font-weight: var(--font-weight-bold);
+}
+
+.progress__step--future .progress__number {
+  color: var(--color-gray-300);
+}
+
+.progress__label {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  transition: all var(--transition-base);
+}
+
+.progress__step--completed .progress__label {
+  color: var(--color-black);
+}
+
+.progress__step--current .progress__label {
+  color: var(--color-blue);
+}
+
+.progress__step--future .progress__label {
+  color: var(--color-gray-300);
+}
+
+.progress__bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-gray-100);
+}
+
+.progress__bar-fill {
+  height: 100%;
+  background: var(--color-blue);
+  transition: width var(--transition-slow);
+}
+
+.progress__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--color-gray-100);
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--color-gray-500);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.progress__close:hover {
+  background: var(--color-gray-200);
+  color: var(--color-black);
+}
+
+@media (max-width: 768px) {
+  .progress {
+    padding: var(--space-3) var(--container-padding);
+  }
+
+  .progress__steps {
+    gap: var(--space-4);
+  }
+
+  .progress__label {
+    display: none;
+  }
+}

@@ -1,0 +1,149 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-medium);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: var(--tracking-normal);
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* Variants */
+.btn--primary {
+  background: var(--color-black);
+  color: var(--color-white);
+  border: 1px solid var(--color-black);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-gray-800);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--color-black);
+  border: 1px solid var(--color-black);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--color-gray-50);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-black);
+  border: 1px solid transparent;
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--color-gray-50);
+}
+
+.btn--accent {
+  background: var(--color-blue);
+  color: var(--color-white);
+  border: 1px solid var(--color-blue);
+}
+
+.btn--accent:hover:not(:disabled) {
+  background: var(--color-blue-hover);
+}
+
+.btn--outline-blue {
+  background: transparent;
+  color: var(--color-blue);
+  border: 1px solid var(--color-blue);
+}
+
+.btn--outline-blue:hover:not(:disabled) {
+  background: var(--color-blue-light);
+}
+
+/* Sizes */
+.btn--sm {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  height: 36px;
+}
+
+.btn--md {
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--text-base);
+  height: 48px;
+}
+
+.btn--lg {
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--text-lg);
+  height: 56px;
+}
+
+.btn--xl {
+  padding: var(--space-5) var(--space-10);
+  font-size: var(--text-xl);
+  height: 64px;
+}
+
+/* Full width */
+.btn--full {
+  width: 100%;
+}
+
+/* Disabled */
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Loading */
+.btn--loading {
+  pointer-events: none;
+}
+
+.btn__loader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn__loader-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: btnLoader 0.8s ease infinite;
+}
+
+.btn__loader-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.btn__loader-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes btnLoader {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .btn--xl {
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--text-lg);
+    height: 56px;
+  }
+}

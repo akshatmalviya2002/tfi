@@ -1,0 +1,35 @@
+.about-you {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.about-you__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.about-you__field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.about-you__field-label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-gray-600);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+.about-you__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.about-you__action {
+  padding-top: var(--space-4);
+}

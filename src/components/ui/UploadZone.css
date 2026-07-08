@@ -1,0 +1,128 @@
+.upload-zone-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.upload-zone-label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-gray-600);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+.upload-zone {
+  border: 1px dashed var(--color-gray-300);
+  padding: var(--space-8);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.upload-zone:hover {
+  border-color: var(--color-black);
+  background: var(--color-gray-50);
+}
+
+.upload-zone--dragging {
+  border-color: var(--color-blue);
+  background: var(--color-blue-light);
+}
+
+.upload-zone--has-file {
+  border-style: solid;
+  border-color: var(--color-gray-200);
+  padding: var(--space-4);
+}
+
+.upload-zone__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.upload-zone__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.upload-zone__upload-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--color-gray-400);
+}
+
+.upload-zone__text {
+  font-size: var(--text-sm);
+  color: var(--color-gray-500);
+}
+
+.upload-zone__text-bold {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-black);
+}
+
+.upload-zone__hint {
+  font-size: var(--text-xs);
+  color: var(--color-gray-400);
+}
+
+.upload-zone__file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.upload-zone__file-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--color-gray-500);
+  flex-shrink: 0;
+}
+
+.upload-zone__file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.upload-zone__file-name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-black);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload-zone__file-size {
+  font-size: var(--text-xs);
+  color: var(--color-gray-400);
+}
+
+.upload-zone__remove {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gray-400);
+  transition: color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.upload-zone__remove:hover {
+  color: var(--color-error);
+}
